@@ -25,7 +25,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy Python dependencies from builder
 COPY --from=builder /root/.local /root/.local
 
-# Make sure scripts in .local are usable
+# Set PATH before switching to appuser
 ENV PATH=/root/.local/bin:$PATH
 
 # Copy application code
@@ -33,6 +33,11 @@ COPY . .
 
 # Create a non-root user
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
+
+# Copy Python dependencies to app user's home for non-root execution
+RUN cp -r /root/.local /home/appuser/.local && chown -R appuser:appuser /home/appuser/.local
+ENV PATH=/home/appuser/.local/bin:$PATH
+
 USER appuser
 
 # Expose port

@@ -4,7 +4,6 @@ Pydantic schemas for request/response validation and serialization.
 from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 from typing import Optional
-from uuid import UUID
 
 
 class UserCreate(BaseModel):
@@ -47,7 +46,7 @@ class UserRead(BaseModel):
     Excludes sensitive information like password_hash.
     Used for API responses.
     """
-    id: UUID
+    id: int
     username: str
     email: str
     created_at: datetime
@@ -56,7 +55,7 @@ class UserRead(BaseModel):
         from_attributes = True
         json_schema_extra = {
             "example": {
-                "id": "550e8400-e29b-41d4-a716-446655440000",
+                "id": 1,
                 "username": "johndoe",
                 "email": "john@example.com",
                 "created_at": "2024-01-01T12:00:00"

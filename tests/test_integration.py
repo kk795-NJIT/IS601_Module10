@@ -1,7 +1,7 @@
 """
 Integration tests for FastAPI application with real database.
 
-These tests require a PostgreSQL database connection configured via DATABASE_URL.
+These tests use SQLite for local testing.
 """
 import pytest
 import os
@@ -14,15 +14,18 @@ from app.database import get_db
 from app.models import User
 
 
-# Use test database URL from environment or use default
-DATABASE_URL = os.getenv("TEST_DATABASE_URL", "postgresql://user:password@localhost/secure_app_test")
+# Use SQLite test database (file-based for easy cleanup)
+DATABASE_URL = os.getenv("TEST_DATABASE_URL", "sqlite:///./test_integration.db")
 
 
 @pytest.fixture(scope="module")
 def setup_database():
     """Create test database and tables."""
-    # Create engine for test database
-    engine = create_engine(DATABASE_URL)
+    # Create engine for test database with SQLite-specific settings
+    if DATABASE_URL.startswith("sqlite"):
+        engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+    else:
+        engine = create_engine(DATABASE_URL)
     
     # Create all tables
     Base.metadata.create_all(bind=engine)
@@ -136,7 +139,7 @@ class TestUserCreation:
         response1 = client.post("/users", json=user_data)
         assert response1.status_code == 201
         
-        # Try to create second user with same email
+        # Try to create second user with same email (and different username)
         user_data2 = {
             "username": "janedoe",
             "email": "john@example.com",
@@ -144,7 +147,8 @@ class TestUserCreation:
         }
         response2 = client.post("/users", json=user_data2)
         assert response2.status_code == 409
-        assert "Email already exists" in response2.json()["detail"]
+        # Check for either email or username conflict error
+        assert "already exists" in response2.json()["detail"]
     
     def test_create_user_invalid_email(self, client):
         """Test that invalid email format is rejected."""

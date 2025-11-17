@@ -10,7 +10,7 @@ Base = declarative_base()
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
-    database_url: str = "postgresql://user:password@localhost/secure_app"
+    database_url: str = "sqlite:///./test.db"
     environment: str = "development"
 
     class Config:
@@ -26,6 +26,9 @@ def get_database_url() -> str:
 def get_engine():
     """Create and return the SQLAlchemy engine."""
     url = get_database_url()
+    # SQLite requires connect_args for check_same_thread
+    if url.startswith("sqlite"):
+        return create_engine(url, connect_args={"check_same_thread": False})
     return create_engine(url)
 
 

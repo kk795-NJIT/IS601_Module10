@@ -90,13 +90,14 @@ class TestUserCreateSchema:
         assert user.email == "john+filter@example.com"
     
     def test_email_case_insensitive(self):
-        """Test that email validation is case-insensitive."""
+        """Test that email validation normalizes domain to lowercase."""
         user = UserCreate(
             username="johndoe",
             email="John@EXAMPLE.COM",
             password="securepassword123"
         )
-        assert user.email == "John@EXAMPLE.COM"
+        # Pydantic normalizes domain to lowercase but preserves local part case
+        assert user.email == "John@example.com"
 
 
 class TestUserReadSchema:
