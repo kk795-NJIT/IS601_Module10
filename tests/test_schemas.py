@@ -128,6 +128,7 @@ class TestUserReadSchema:
         user_dict = user.model_dump()
         assert user_dict["username"] == "johndoe"
         assert user_dict["email"] == "john@example.com"
+        assert str(user_dict["id"]) == "550e8400-e29b-41d4-a716-446655440000"
         assert "password_hash" not in user_dict
 
 

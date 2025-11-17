@@ -1,7 +1,7 @@
 """
 Integration tests for FastAPI application with real database.
 
-These tests use SQLite for local testing.
+These tests use PostgreSQL for testing.
 """
 import pytest
 import os
@@ -14,18 +14,15 @@ from app.database import get_db
 from app.models import User
 
 
-# Use SQLite test database (file-based for easy cleanup)
-DATABASE_URL = os.getenv("TEST_DATABASE_URL", "sqlite:///./test_integration.db")
+# Use PostgreSQL test database
+DATABASE_URL = os.getenv("TEST_DATABASE_URL", "postgresql://user:password@localhost:5433/secure_app_test")
 
 
 @pytest.fixture(scope="module")
 def setup_database():
     """Create test database and tables."""
-    # Create engine for test database with SQLite-specific settings
-    if DATABASE_URL.startswith("sqlite"):
-        engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
-    else:
-        engine = create_engine(DATABASE_URL)
+    # Create engine for test database
+    engine = create_engine(DATABASE_URL)
     
     # Create all tables
     Base.metadata.create_all(bind=engine)

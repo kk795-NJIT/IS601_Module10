@@ -4,17 +4,17 @@ Database configuration and connection setup.
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from pydantic_settings import BaseSettings
+from pydantic import ConfigDict
 
 Base = declarative_base()
 
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
-    database_url: str = "sqlite:///./test.db"
+    database_url: str = "postgresql://user:password@localhost:5432/secure_app"
     environment: str = "development"
 
-    class Config:
-        env_file = ".env"
+    model_config = ConfigDict(env_file=".env", extra="ignore")
 
 
 def get_database_url() -> str:
