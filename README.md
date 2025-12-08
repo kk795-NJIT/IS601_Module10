@@ -1,6 +1,6 @@
 # Secure FastAPI User Management Application
 
-A comprehensive FastAPI application implementing secure user authentication, password hashing, and database integration with SQLAlchemy and PostgreSQL. This project includes complete testing (unit and integration tests), Docker containerization, and CI/CD pipeline with GitHub Actions.
+A comprehensive FastAPI application implementing secure user authentication, password hashing, and database integration with SQLAlchemy and PostgreSQL. This project includes complete testing (unit, integration), Docker support, and a CI/CD pipeline.
 
 ## Features
 
@@ -260,7 +260,7 @@ Once configured, Docker images are automatically pushed to:
 ### Pull Image from Docker Hub
 
 ```bash
-docker pull <your-docker-hub-username>/secure-fastapi-app:latest
+docker pull kk795/secure-fastapi-app:latest
 ```
 
 ### Run Container
@@ -268,15 +268,13 @@ docker pull <your-docker-hub-username>/secure-fastapi-app:latest
 ```bash
 docker run -p 8000:8000 \
   -e DATABASE_URL=postgresql://user:password@host:5432/secure_app \
-  <your-docker-hub-username>/secure-fastapi-app:latest
+  kk795/secure-fastapi-app:latest
 ```
 
 ### Docker Hub Links
 
-- Docker Hub Repository: `https://hub.docker.com/r/<your-docker-hub-username>/secure-fastapi-app`
-- Pull Image: `docker pull <your-docker-hub-username>/secure-fastapi-app:latest`
-
-**Note**: Replace `<your-docker-hub-username>` with your actual Docker Hub username.
+- Docker Hub Repository: https://hub.docker.com/repository/docker/kk795/secure-fastapi-app/general
+- Pull Image: `docker pull kk795/secure-fastapi-app:latest`
 
 ## Development Workflow
 
@@ -365,8 +363,8 @@ Examples:
 
 3. **Deploy with Docker**
    ```bash
-   docker pull <your-hub>/secure-fastapi-app:latest
-   docker run -e DATABASE_URL=... <your-hub>/secure-fastapi-app
+   docker pull kk795/secure-fastapi-app:latest
+   docker run -e DATABASE_URL=... kk795/secure-fastapi-app
    ```
 
 ### Production Best Practices
@@ -490,3 +488,5 @@ For issues or questions:
 
 **Project Created**: November 2024
 **Last Updated**: November 2024
+Current Date and Time (UTC - YYYY-MM-DD HH:MM:SS formatted): 2025-12-08 18:10:58
+Current User's Login: kk795-NJIT
